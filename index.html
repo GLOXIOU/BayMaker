@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BayMaker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section id="startScreen" class="start-screen">
+      <div class="glass-card entry-card">
+        <h1>BayMaker</h1>
+        <p>Créez votre baie, placez vos équipements, gérez les ports et exportez tout en JSON.</p>
+        <div class="entry-actions">
+          <button id="importStartBtn" class="btn btn-secondary">Importer un JSON</button>
+          <div class="u-picker">
+            <label for="rackUnitsInput">Nombre de U</label>
+            <input id="rackUnitsInput" type="number" min="4" max="60" value="42">
+            <button id="createRackBtn" class="btn btn-accent">Créer la baie</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="workspace" class="workspace hidden">
+      <header class="workspace-topbar glass-card">
+        <div class="title-group">
+          <h2 id="rackTitle">Baie</h2>
+          <span id="statusText">Prêt</span>
+        </div>
+        <div class="topbar-actions">
+          <button id="importWorkspaceBtn" class="btn btn-secondary">Importer</button>
+          <button id="exportBtn" class="btn btn-accent">Exporter JSON</button>
+          <button id="resetBtn" class="btn btn-danger">Revenir au début</button>
+        </div>
+      </header>
+
+      <div class="workspace-grid">
+        <aside class="left-panel glass-card">
+          <h3>Catalogue</h3>
+          <div id="catalogList" class="catalog-list"></div>
+
+          <h3>Équipement personnalisé</h3>
+          <form id="customDeviceForm" class="custom-form">
+            <input id="customName" type="text" placeholder="Nom (ex: Hyperviseur)" required>
+            <div class="inline-fields">
+              <input id="customHeight" type="number" min="1" max="8" value="1" required>
+              <input id="customPorts" type="number" min="0" max="96" value="4" required>
+            </div>
+            <button class="btn btn-secondary" type="submit">Ajouter au catalogue</button>
+          </form>
+
+          <h3>Équipements placés</h3>
+          <div id="deviceList" class="device-list"></div>
+        </aside>
+
+        <section class="rack-panel glass-card">
+          <div class="rack-frame">
+            <div id="rackGrid" class="rack-grid"></div>
+            <svg id="cableLayer" class="cable-layer"></svg>
+          </div>
+        </section>
+
+        <aside class="right-panel glass-card">
+          <h3>Détails</h3>
+          <div id="selectedDeviceInfo" class="info-block">Aucun équipement sélectionné.</div>
+          <h3>Port</h3>
+          <form id="portForm" class="port-form hidden">
+            <input id="portFrom" type="text" placeholder="Provenance">
+            <input id="portTo" type="text" placeholder="Destination">
+            <input id="portLabel" type="text" placeholder="Label câble">
+            <input id="portVlan" type="text" placeholder="VLAN">
+            <input id="portIp" type="text" placeholder="IP / réseau">
+            <textarea id="portNotes" placeholder="Notes"></textarea>
+          </form>
+          <div id="portFallback" class="info-block">Cliquez un port pour éditer ses informations ou relier un câble.</div>
+          <h3>Connexions</h3>
+          <div id="connectionList" class="connection-list"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <input id="jsonFileInput" type="file" accept="application/json" class="hidden-input">
+  <script src="app.js"></script>
+</body>
+</html>
