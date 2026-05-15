@@ -46,4 +46,4 @@ Since BayMaker is built with pure HTML, CSS, and Vanilla JavaScript, there are n
 ---
 
 ## 🧾 License
-© YOUR_NAME
+© GLOXIOU
